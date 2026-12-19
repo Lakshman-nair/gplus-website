@@ -6,19 +6,187 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>G PLUS | Interior & Exterior Solutions</title>
-    <meta name="description" content="G PLUS offers professional interior and exterior designing, civil construction, renovation, painting and aluminium and glass works in Kerala.">
-    <link rel="icon" type="image/jpeg" href="/GPlus.jpeg">
+    <title>G PLUS | Interior, Exterior & EV Charging Solutions</title>
 
+    <meta name="description" content="G PLUS offers interior and exterior designing, civil construction, renovation, painting, aluminium and glass works, electrical and plumbing, and EV charging station solutions in Kerala.">
+
+    <link rel="icon" type="image/jpeg" href="/GPlus.jpeg">
     <link rel="stylesheet" href="style.css">
+
+    <!-- Gallery CSS -->
+    <style>
+
+        /* Clickable Service Cards */
+
+        .service {
+            cursor: pointer;
+            font-family: inherit;
+            transition: 0.3s ease;
+        }
+
+        .service:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        /* Gallery Background */
+
+        .gallery-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: #f4f6fa;
+            overflow-y: auto;
+            padding: 30px;
+        }
+
+        .gallery-overlay.active {
+            display: block;
+        }
+
+        .gallery-box {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        /* Gallery Header */
+
+        .gallery-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            gap: 10px;
+        }
+
+        .gallery-header button {
+            padding: 12px 20px;
+            border: none;
+            background: #102c56;
+            color: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .gallery-header button:hover {
+            background: #c49b45;
+        }
+
+        /* Gallery Title */
+
+        .gallery-box h2 {
+            text-align: center;
+            color: #102c56;
+            font-size: 32px;
+        }
+
+        .gallery-box > p {
+            text-align: center;
+            color: #68758a;
+            margin-bottom: 30px;
+        }
+
+        /* Gallery Photos */
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .gallery-item {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+            transition: 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            display: block;
+            cursor: zoom-in;
+        }
+
+        .gallery-item h3 {
+            padding: 15px;
+            text-align: center;
+            color: #102c56;
+            margin: 0;
+        }
+
+        /* Full Size Photo Viewer */
+
+        .photo-viewer {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            background: rgba(0,0,0,0.95);
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+
+        .photo-viewer.active {
+            display: flex;
+        }
+
+        .photo-viewer img {
+            max-width: 90%;
+            max-height: 85vh;
+            object-fit: contain;
+        }
+
+        .photo-viewer span {
+            position: absolute;
+            top: 25px;
+            right: 35px;
+            color: white;
+            font-size: 35px;
+            cursor: pointer;
+        }
+
+        /* Mobile Responsive */
+
+        @media (max-width: 768px) {
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-item img {
+                height: 230px;
+            }
+
+            .gallery-overlay {
+                padding: 15px;
+            }
+
+            .gallery-box h2 {
+                font-size: 25px;
+            }
+        }
+
+    </style>
+
 </head>
 
 <body>
 
     <!-- Navigation Bar -->
+
     <header>
 
         <div class="logo">
+
             <a href="#home">
                 <img src="GPlus.jpeg" alt="G PLUS Logo">
             </a>
@@ -27,6 +195,7 @@
                 <h2>G PLUS</h2>
                 <p>INTERIOR AND EXTERIOR SOLUTIONS</p>
             </div>
+
         </div>
 
         <nav>
@@ -41,6 +210,7 @@
 
 
     <!-- Home Section -->
+
     <section class="hero" id="home">
 
         <div class="hero-content">
@@ -61,6 +231,7 @@
 
 
     <!-- About Section -->
+
     <section id="about">
 
         <h2>About G PLUS</h2>
@@ -69,8 +240,9 @@
             G PLUS provides complete interior and exterior
             solutions with quality workmanship and creative designs.
             We focus on delivering reliable, stylish and quality
-            solutions for every project.We are also specialised 
-            in EV Charging Station solutions,
+            solutions for every project.
+
+            We are also specialised in EV Charging Station solutions,
             providing modern, reliable and efficient charging
             infrastructure for electric vehicles.
         </p>
@@ -79,36 +251,110 @@
 
 
     <!-- Services Section -->
+
     <section id="services">
 
         <h2>Our Services</h2>
 
         <div class="service-container">
 
-            <div class="service">Interior Designing</div>
+            <button type="button" class="service"
+                onclick="openGallery('interior')">
+                Interior Designing
+            </button>
 
-            <div class="service">Exterior Designing</div>
+            <button type="button" class="service"
+                onclick="openGallery('exterior')">
+                Exterior Designing
+            </button>
 
-            <div class="service">Civil Construction</div>
+            <button type="button" class="service"
+                onclick="openGallery('civil')">
+                Civil Construction
+            </button>
 
-            <div class="service">False Ceiling</div>
+            <button type="button" class="service"
+                onclick="openGallery('ceiling')">
+                False Ceiling
+            </button>
 
-            <div class="service">Painting</div>
+            <button type="button" class="service"
+                onclick="openGallery('painting')">
+                Painting
+            </button>
 
-            <div class="service">Aluminium & Glass Works</div>
+            <button type="button" class="service"
+                onclick="openGallery('aluminium')">
+                Aluminium & Glass Works
+            </button>
 
-            <div class="service">Electrical & Plumbing</div>
+            <button type="button" class="service"
+                onclick="openGallery('electrical')">
+                Electrical & Plumbing
+            </button>
 
-            <div class="service">Renovation Works</div>
+            <button type="button" class="service"
+                onclick="openGallery('renovation')">
+                Renovation Works
+            </button>
 
-            <div class="service">EV Charging Station Solutions</div>
+            <button type="button" class="service"
+                onclick="openGallery('ev')">
+                EV Charging Station Solutions
+            </button>
 
         </div>
 
     </section>
 
 
+    <!-- Service Gallery -->
+
+    <div id="serviceGallery" class="gallery-overlay">
+
+        <div class="gallery-box">
+
+            <div class="gallery-header">
+
+                <button type="button" onclick="closeGallery()">
+                    ← Back to Services
+                </button>
+
+                <button type="button" onclick="closeGallery()">
+                    ✕
+                </button>
+
+            </div>
+
+            <h2 id="galleryTitle"></h2>
+
+            <p id="galleryDescription"></p>
+
+            <div id="galleryPhotos" class="gallery-grid"></div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Full Size Photo Viewer -->
+
+    <div id="photoViewer"
+         class="photo-viewer"
+         onclick="closePhoto()">
+
+        <span>✕</span>
+
+        <img id="fullPhoto"
+             src=""
+             alt="G PLUS service photo"
+             onclick="event.stopPropagation()">
+
+    </div>
+
+
     <!-- Projects Section -->
+
     <section id="projects">
 
         <h2>Our Projects</h2>
@@ -121,6 +367,7 @@
 
 
     <!-- Contact Section -->
+
     <section id="contact">
 
         <h2>Contact G PLUS</h2>
@@ -159,40 +406,248 @@
 
     </section>
 
-    
-<!-- Location Section -->
-<section id="location">
-    <h2>Our Location</h2>
 
-    <p>
-        Royal Plaza, SH 16, Periyar Nagar,
-        Aluva, Ernakulam, Kerala - 683101
-    </p>
+    <!-- Location Section -->
 
-    <div class="map-container">
-        <iframe
-            src="https://www.google.com/maps?q=Royal%20Plaza%2C%20SH%2016%2C%20Periyar%20Nagar%2C%20Aluva%2C%20Ernakulam%2C%20Kerala%20683101&output=embed"
-            width="100%"
-            height="400"
-            style="border:0;"
-            allowfullscreen=""
-            loading="lazy">
-        </iframe>
-    </div>
-</section>
+    <section id="location">
 
+        <h2>Our Location</h2>
+
+        <p>
+            Royal Plaza, SH 16, Periyar Nagar,
+            Aluva, Ernakulam, Kerala - 683101
+        </p>
+
+        <div class="map-container">
+
+            <iframe
+                src="https://www.google.com/maps?q=Royal%20Plaza%2C%20SH%2016%2C%20Periyar%20Nagar%2C%20Aluva%2C%20Ernakulam%2C%20Kerala%20683101&output=embed"
+                width="100%"
+                height="400"
+                style="border:0;"
+                allowfullscreen=""
+                loading="lazy">
+            </iframe>
+
+        </div>
+
+    </section>
 
 
     <!-- Footer -->
+
     <footer>
 
         <h3>G PLUS</h3>
 
-        <p>Interior and Exterior Solutions</p>
+        <p>Interior, Exterior & EV Charging Solutions</p>
 
         <p>© 2026 G PLUS. All Rights Reserved.</p>
 
     </footer>
+
+
+    <!-- Gallery JavaScript -->
+
+    <script>
+
+        const services = {
+
+            interior: {
+                title: "Interior Designing",
+                description: "Explore our modern and luxurious interior designs.",
+                photos: [
+                    ["images/interior-1.jpg", "Modern Living Room"],
+                    ["images/interior-2.jpg", "Luxury Bedroom"],
+                    ["images/interior-3.jpg", "Modern Kitchen"]
+                ]
+            },
+
+            exterior: {
+                title: "Exterior Designing",
+                description: "Beautiful and modern exterior architectural designs.",
+                photos: [
+                    ["images/exterior-1.jpg", "Modern Villa"],
+                    ["images/exterior-2.jpg", "Contemporary House"],
+                    ["images/exterior-3.jpg", "Luxury Exterior"]
+                ]
+            },
+
+            civil: {
+                title: "Civil Construction",
+                description: "Professional construction and building solutions.",
+                photos: [
+                    ["images/civil-1.jpg", "Residential Construction"],
+                    ["images/civil-2.jpg", "Building Structure"],
+                    ["images/civil-3.jpg", "Completed Building"]
+                ]
+            },
+
+            ceiling: {
+                title: "False Ceiling",
+                description: "Modern ceiling designs with elegant lighting.",
+                photos: [
+                    ["images/ceiling-1.jpg", "LED Ceiling"],
+                    ["images/ceiling-2.jpg", "Luxury Ceiling"],
+                    ["images/ceiling-3.jpg", "Modern Ceiling"]
+                ]
+            },
+
+            painting: {
+                title: "Painting",
+                description: "Professional painting and premium wall finishes.",
+                photos: [
+                    ["images/painting-1.jpg", "Interior Painting"],
+                    ["images/painting-2.jpg", "Exterior Painting"],
+                    ["images/painting-3.jpg", "Decorative Wall Finish"]
+                ]
+            },
+
+            aluminium: {
+                title: "Aluminium & Glass Works",
+                description: "Modern aluminium and glass installations.",
+                photos: [
+                    ["images/aluminium-1.jpg", "Glass Facade"],
+                    ["images/aluminium-2.jpg", "Glass Partitions"],
+                    ["images/aluminium-3.jpg", "Aluminium Windows"]
+                ]
+            },
+
+            electrical: {
+                title: "Electrical & Plumbing",
+                description: "Reliable electrical and plumbing solutions.",
+                photos: [
+                    ["images/electrical-1.jpg", "Electrical Installation"],
+                    ["images/electrical-2.jpg", "Modern Lighting"],
+                    ["images/electrical-3.jpg", "Plumbing Installation"]
+                ]
+            },
+
+            renovation: {
+                title: "Renovation Works",
+                description: "Transforming existing spaces into modern environments.",
+                photos: [
+                    ["images/renovation-1.jpg", "Living Room Renovation"],
+                    ["images/renovation-2.jpg", "Kitchen Renovation"],
+                    ["images/renovation-3.jpg", "Home Makeover"]
+                ]
+            },
+
+            ev: {
+                title: "EV Charging Station Solutions",
+                description: "Modern electric vehicle charging infrastructure.",
+                photos: [
+                    ["images/ev-1.jpg", "Home EV Charging"],
+                    ["images/ev-2.jpg", "Commercial EV Charging"],
+                    ["images/ev-3.jpg", "EV Charging Installation"]
+                ]
+            }
+
+        };
+
+
+        // Open Service Gallery
+
+        function openGallery(service) {
+
+            const data = services[service];
+
+            if (!data) return;
+
+            document.getElementById("galleryTitle").textContent =
+                data.title;
+
+            document.getElementById("galleryDescription").textContent =
+                data.description;
+
+            const gallery =
+                document.getElementById("galleryPhotos");
+
+            gallery.innerHTML = "";
+
+            data.photos.forEach(photo => {
+
+                const item = document.createElement("div");
+                item.className = "gallery-item";
+
+                const img = document.createElement("img");
+
+                img.src = photo[0];
+                img.alt = photo[1];
+
+                img.onclick = function() {
+                    openPhoto(photo[0]);
+                };
+
+                const heading = document.createElement("h3");
+
+                heading.textContent = photo[1];
+
+                item.appendChild(img);
+                item.appendChild(heading);
+
+                gallery.appendChild(item);
+
+            });
+
+            document.getElementById("serviceGallery")
+                .classList.add("active");
+
+            document.body.style.overflow = "hidden";
+
+        }
+
+
+        // Close Gallery
+
+        function closeGallery() {
+
+            document.getElementById("serviceGallery")
+                .classList.remove("active");
+
+            document.body.style.overflow = "";
+
+        }
+
+
+        // Open Full Size Photo
+
+        function openPhoto(src) {
+
+            document.getElementById("fullPhoto").src = src;
+
+            document.getElementById("photoViewer")
+                .classList.add("active");
+
+        }
+
+
+        // Close Full Size Photo
+
+        function closePhoto() {
+
+            document.getElementById("photoViewer")
+                .classList.remove("active");
+
+            document.getElementById("fullPhoto").src = "";
+
+        }
+
+
+        // Escape Key Support
+
+        document.addEventListener("keydown", function(event) {
+
+            if (event.key === "Escape") {
+
+                closePhoto();
+                closeGallery();
+
+            }
+
+        });
+
+    </script>
 
 </body>
 </html>
